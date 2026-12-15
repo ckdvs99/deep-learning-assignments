@@ -59,14 +59,14 @@ pip install -r requirements.txt
 jupyter notebook notebooks/
 ```
 
-- The notebooks were written in Google Colab in late 2023 and use the Keras 2 API. Assignment 6 uses `ImageDataGenerator` and `ModelCheckpoint(save_format='tf')`, which Keras 3 removed, so `requirements.txt` pins TensorFlow below 2.16.
+- The notebooks were written in Google Colab in late 2023 and use the Keras 2 API. Assignment 6 uses `ImageDataGenerator` and `ModelCheckpoint(save_format='tf')`, which may not work under Keras 3, so `requirements.txt` pins TensorFlow below 2.16.
 - Assignments 3 and 6 download MNIST and CIFAR-10 through Keras.
 - Assignment 4 needs `spotify_preprocessed.csv`, a course-provided file that is not included here. Its first cell mounts Google Drive and the load cell reads the file from a Drive path; change `file_path` to wherever you keep the file and skip the mount cell when running locally.
 
 ## Provenance and known issues
 
 - Each notebook is the version that was submitted. The code and written answers were checked line by line against the PDF print of the notebook handed in for each assignment.
-- Changes made for this repository: the title cells were rewritten, the Colab sharing links were removed, cell metadata was cleared, and the question prompts quoted as headings in assignments 2 and 3 were replaced with short headings. Code, written answers and outputs are unchanged.
+- Changes made for this repository: the title cells were rewritten, the Colab sharing links were removed, cell metadata was cleared, and the question prompts quoted as headings in assignments 2 and 3 were replaced with short headings. The per-epoch training logs were also removed from the outputs of assignments 3 and 6; the plots, final metric lines and result tables are kept. Code and written answers are unchanged.
 - The assignments required methods taught in class, so the code follows the lecture examples closely. In assignment 2 the class and method names (`NeuralNetwork`, `sigmoid`, `forward_propagation`, `train`) were given in the handout. By a line-for-line text match against the lecture slides, 9 of 74 code lines in assignment 3, 20 of 107 in assignment 4 and 9 of 101 in assignment 6 also appear there.
 - Assignment 3 never scores the test set, and its low accuracy comes from the four-feature input, not from the networks.
 - Assignment 4 shuffles the data without a seed before a seeded split, and the weights are not seeded, so a re-run will not reproduce the numbers exactly.
